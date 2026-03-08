@@ -173,3 +173,4 @@ async def chat_with_portfolio(
 
     answer = await asyncio.to_thread(_sync_chat_session, model, gemini_history, query_with_context)
     return answer, True
+
