@@ -385,3 +385,4 @@ stocksense/
 Demo login is seeded automatically (`demo@stocksense.local`). The app is single-user
 out of the box; the `User` model and password hashing are in place so you can layer on
 real auth later.
+
