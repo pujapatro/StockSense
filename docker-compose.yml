@@ -1,0 +1,46 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: stocksense_db
+    environment:
+      POSTGRES_USER: stocksense
+      POSTGRES_PASSWORD: stocksense
+      POSTGRES_DB: stocksense
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stocksense"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    container_name: stocksense_backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+asyncpg://stocksense:stocksense@db:5432/stocksense
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-1.5-flash}
+      NEWSAPI_KEY: ${NEWSAPI_KEY:-}
+      PRICE_REFRESH_MINUTES: ${PRICE_REFRESH_MINUTES:-15}
+      CORS_ORIGINS: "http://localhost,http://localhost:5173,http://localhost:3000"
+      DEMO_EMAIL: demo@stocksense.local
+      DEMO_PASSWORD: demo1234
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    container_name: stocksense_frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  pgdata:

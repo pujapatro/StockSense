@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #ffffff;
+  --panel-color: #f8fafc;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --text-primary: #000000;
+  --text-secondary: #1e293b;
+  --text-tertiary: #475569;
+  --accent-color: #855828;
+  --green-color: #16a34a;
+  --red-color: #dc2626;
+  --green-bg: rgba(22, 163, 74, 0.06);
+  --red-bg: rgba(220, 38, 38, 0.06);
+}
+
+.dark {
+  --bg-color: #07080a;
+  --panel-color: #0d0f12;
+  --border-color: rgba(255, 255, 255, 0.05);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-tertiary: #4b5563;
+  --accent-color: #e0c097;
+  --green-color: #52c48a;
+  --red-color: #ff7875;
+  --green-bg: rgba(82, 196, 138, 0.08);
+  --red-bg: rgba(255, 120, 117, 0.08);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* Smooth color transitions for UI panels and borders */
+.bg-nordic-panel,
+.bg-nordic-bg,
+.border-nordic-border,
+.text-nordic-primary,
+.text-nordic-secondary,
+.divide-nordic-border > *,
+aside,
+main,
+nav,
+table,
+tr,
+td,
+th,
+input {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Thin scrollbars for the minimalist feel */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 120, 0.15);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 120, 0.25);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Enforce theme colors globally on all inputs against browser overrides */
+input {
+  background-color: var(--bg-color) !important;
+  color: var(--text-primary) !important;
+}
+input::placeholder {
+  color: var(--text-secondary) !important;
+  opacity: 0.6 !important;
+}
